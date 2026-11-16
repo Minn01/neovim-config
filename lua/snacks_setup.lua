@@ -6,6 +6,33 @@ return {
 	"folke/snacks.nvim",
 	priority = 1000,
 	lazy = false,
+	init = function()
+		local function set_picker_highlights()
+			-- `midnight` makes NonText match the background, but Snacks uses it
+			-- for real content in explorer, file, buffer, and git pickers.
+			local links = {
+				SnacksPickerPathHidden = "Normal",
+				SnacksPickerPathIgnored = "Normal",
+				SnacksPickerDir = "Comment",
+				SnacksPickerTotals = "Comment",
+				SnacksPickerUnselected = "Comment",
+				SnacksPickerBufFlags = "Comment",
+				SnacksPickerKeymapRhs = "Comment",
+				SnacksPickerGitStatusUntracked = "Comment",
+				SnacksPickerGitStatusIgnored = "Comment",
+			}
+
+			for group, link in pairs(links) do
+				vim.api.nvim_set_hl(0, group, { link = link })
+			end
+		end
+
+		vim.api.nvim_create_autocmd("ColorScheme", {
+			group = vim.api.nvim_create_augroup("snacks_picker_highlights", { clear = true }),
+			callback = set_picker_highlights,
+		})
+		set_picker_highlights()
+	end,
 	opts = {
 		explorer = {
 			enabled = true,
@@ -14,8 +41,18 @@ return {
 		},
 		indent = {
 			enabled = true,
-			indent = { char = "│" },
-			scope = { enabled = true },
+			indent = {
+				char = "│",
+				only_scope = false,
+				only_current = false,
+				hl = "Comment",
+			},
+			scope = {
+				enabled = true,
+				char = "│",
+				only_current = false,
+				hl = "Special",
+			},
 		},
 		picker = {
 			enabled = true,
@@ -45,6 +82,8 @@ return {
 		statuscolumn = { enabled = true },
 		terminal = {
 			win = {
+				-- Keep hidden terminals in Bufferline and the buffer picker.
+				bo = { buflisted = true },
 				keys = {
 					term_normal = { "<Esc>", [[<C-\><C-n>]], mode = "t", desc = "Exit terminal mode" },
 				},

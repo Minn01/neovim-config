@@ -10,14 +10,14 @@ local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
 -- if the path doesn't exist just clone lazy.nvim from git auto
 if not vim.loop.fs_stat(lazypath) then
-	vim.fn.system({
-		"git",
-		"clone",
-		"--filter=blob:none",
-		"https://github.com/folke/lazy.nvim.git",
-		"--branch=stable", -- latest stable release
-		lazypath,
-	})
+    vim.fn.system({
+        "git",
+        "clone",
+        "--filter=blob:none",
+        "https://github.com/folke/lazy.nvim.git",
+        "--branch=stable", -- latest stable release
+        lazypath,
+    })
 end
 
 -- adds lazy.nvim to the runtime path
@@ -25,60 +25,62 @@ vim.opt.rtp:prepend(lazypath)
 
 -- lazy.nvim setup (it's a plugins manager)
 require("lazy").setup({
-	-- Treesitter
-	{ import = "treesitter_setup" },
-	-- Status Bar --
-	{ import = "lualine_setup" },
+    -- Treesitter
+    { import = "treesitter_setup" },
+    -- Status Bar --
+    { import = "lualine_setup" },
 
-	-- Snacks picker and dashboard
-	{ import = "snacks_setup" },
-	-- Telescope search in the current buffer
-	{ import = "telescope_setup" },
+    -- Snacks picker and dashboard
+    { import = "snacks_setup" },
+    -- Telescope search in the current buffer
+    { import = "telescope_setup" },
 
-	-- color themes plugin (themes.lua) --
-	{ import = "themes" },
-	-- themery_plugin (themery_setup.lua) --
-	{ import = "themery_setup" },
-	-- bufferline tabs (bufferline.lua)
-	{ import = "bufferline-config" },
-	-- lspconfigs via mason (lsp.lua)
-	{ import = "lsp" },
-	-- autopair bracket closing feature (autopair.txt)
-	{ import = "autopair" },
-	-- surround vim feature (vim_surround.lua)
-	{ import = "vim_surround" },
-	-- autoformattering (conform.lua)
-	{ import = "conform_setup" },
-	-- code runner (code_runner.lua)
-	{ import = "code_runner_setup" },
-	-- mardown renderer (markdown_read.lua)
-	{ import = "markdown_read" },
-	-- render Markdown inside Neovim buffers, including the Codex transcript
-	{ import = "render_markdown" },
-	-- bottom command line bar (noice_cmd.lua)
-	{ import = "noice_cmd" },
-	-- live sever for web dev
-	{ import = "live_sever" },
-	-- comment annotations
-	{ import = "comment_annotations" },
-	-- bookmarks (bookmarks.lua)
-	{ import = "bookmark" },
-	-- comment (comment_setup.lua)
-	{ import = "comment_setup" },
-	-- show vim commands (show_key.lua)
-	{ import = "show_key" },
-	-- git signs (git_signs.lua)
-	{ import = "git_signs" },
-	-- copilot autocompletetion (copilot_setup.lua)
-	{ import = "copilot_setup" },
-	-- trouble plugin (trouble.lua)
-	{ import = "folke_trouble" },
-	-- hop plugin (hop.lua)
-	{ import = "hop_nvim" },
-	-- oil file manager for file system editing (oil.lua)
-	{ import = "oil_setup" },
-	-- Codex integration (kept separate from the plugin's own `codex` module)
-	{ import = "codex_setup" },
+    -- color themes plugin (themes.lua) --
+    { import = "themes" },
+    -- themery_plugin (themery_setup.lua) --
+    { import = "themery_setup" },
+    -- bufferline tabs (bufferline.lua)
+    { import = "bufferline-config" },
+    -- lspconfigs via mason (lsp.lua)
+    { import = "lsp" },
+    -- autopair bracket closing feature (autopair.txt)
+    { import = "autopair" },
+    -- surround vim feature (vim_surround.lua)
+    { import = "vim_surround" },
+    -- autoformattering (conform.lua)
+    { import = "conform_setup" },
+    -- code runner (code_runner.lua)
+    { import = "code_runner_setup" },
+    -- mardown renderer (markdown_read.lua)
+    { import = "markdown_read" },
+    -- render Markdown inside Neovim buffers, including the Codex transcript
+    { import = "render_markdown" },
+    -- bottom command line bar (noice_cmd.lua)
+    { import = "noice_cmd" },
+    -- live sever for web dev
+    { import = "live_sever" },
+    -- CSS color highlighting and picker
+    { import = "color_picker" },
+    -- comment annotations
+    { import = "comment_annotations" },
+    -- bookmarks (bookmarks.lua)
+    { import = "bookmark" },
+    -- comment (comment_setup.lua)
+    { import = "comment_setup" },
+    -- show vim commands (show_key.lua)
+    { import = "show_key" },
+    -- git signs (git_signs.lua)
+    { import = "git_signs" },
+    -- copilot autocompletetion (copilot_setup.lua)
+    { import = "copilot_setup" },
+    -- trouble plugin (trouble.lua)
+    { import = "folke_trouble" },
+    -- hop plugin (hop.lua)
+    { import = "hop_nvim" },
+    -- oil file manager for file system editing (oil.lua)
+    { import = "oil_setup" },
+    -- Codex integration (kept separate from the plugin's own `codex` module)
+    { import = "codex_setup" },
 })
 
 -- default loaded colorscheme

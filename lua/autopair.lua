@@ -6,11 +6,4 @@ return {
 			require("nvim-autopairs").setup()
 		end,
 	},
-	{
-		"mattn/emmet-vim",
-		event = "InsertEnter",
-		config = function()
-			vim.g.user_emmet_leader_key = "<C-y>"
-		end,
-	},
 }

@@ -15,7 +15,7 @@ return {
 		config = function()
 			require("mason-lspconfig").setup({
 				ensure_installed = {
-					"html", "cssls", "lua_ls", "pyright", "ts_ls",
+					"html", "cssls", "emmet_language_server", "lua_ls", "pyright", "tailwindcss", "ts_ls",
 					"jdtls", "rust_analyzer", "gopls",
 				},
 			})
@@ -26,6 +26,7 @@ return {
 	{
 		"neovim/nvim-lspconfig",
 		event = { "BufReadPre", "BufNewFile" },
+		dependencies = { "saghen/blink.cmp" },
 			config = function()
 				vim.diagnostic.config({
 					signs = {
@@ -43,8 +44,7 @@ return {
 
 			if has_new_api then
 				-- Use new vim.lsp.config API
-				local util = require("lspconfig.util")
-				local capabilities = require("cmp_nvim_lsp").default_capabilities()
+				local capabilities = require("blink.cmp").get_lsp_capabilities()
 
 					local on_attach = function(_, bufnr)
 						require("lsp_mappings").lsp_keymaps(bufnr)
@@ -53,8 +53,10 @@ return {
 				local servers = {
 					"html",
 					"cssls",
+					"emmet_language_server",
 					"lua_ls",
 						"pyright",
+						"tailwindcss",
 						"ts_ls",
 						"jdtls",
 					"rust_analyzer",
@@ -68,10 +70,6 @@ return {
 						on_attach = on_attach,
 					}
 					require("custom_lsp_configs").CustomConfig(server, opts)
-					local root = require("lsp_root_dir_detect").Detect_root(server, util)
-					if root then
-						opts.root_dir = root
-					end
 
 					-- Use new API
 						vim.lsp.config(server, opts)
@@ -83,11 +81,9 @@ return {
 				local lspconfig = require("lspconfig")
 
 					local util = require("lspconfig.util")
-				local capabilities = vim.lsp.protocol.make_client_capabilities()
-
-				pcall(function()
-					capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
-				end)
+				local capabilities = require("blink.cmp").get_lsp_capabilities(
+					vim.lsp.protocol.make_client_capabilities()
+				)
 
 					local on_attach = function(_, bufnr)
 					require("lsp_mappings").lsp_keymaps(bufnr)
@@ -96,8 +92,10 @@ return {
 				local servers = {
 					"html",
 					"cssls",
+					"emmet_language_server",
 					"lua_ls",
 					"pyright",
+					"tailwindcss",
 					"ts_ls",
 					"jdtls",
 					"rust_analyzer",

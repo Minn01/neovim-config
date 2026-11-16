@@ -5,7 +5,7 @@ return {
         ft = "cs",
         config = function()
             -- Grab your existing capabilities (for autocompletion)
-            local capabilities = require("cmp_nvim_lsp").default_capabilities()
+            local capabilities = require("blink.cmp").get_lsp_capabilities()
 
             -- Grab your existing keymaps
             local on_attach = function(_, bufnr)

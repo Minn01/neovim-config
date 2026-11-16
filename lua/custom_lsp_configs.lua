@@ -13,6 +13,19 @@ function M.CustomConfig(server, opts)
                 },
             },
         }
+    elseif server == "emmet_language_server" then
+        opts.init_options = {
+            showAbbreviationSuggestions = true,
+            showExpandedAbbreviation = "always",
+            showSuggestionsAsSnippets = true,
+        }
+    elseif server == "tailwindcss" then
+        opts.settings = {
+            tailwindCSS = {
+                classFunctions = { "clsx", "cn", "cva", "twMerge" },
+                emmetCompletions = true,
+            },
+        }
     end
 
     return opts
