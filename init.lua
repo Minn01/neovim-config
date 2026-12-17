@@ -73,14 +73,18 @@ require("lazy").setup({
     { import = "git_signs" },
     -- copilot autocompletetion (copilot_setup.lua)
     { import = "copilot_setup" },
+    -- Copilot Chat and commit message generation
+    { import = "copilot_chat" },
     -- trouble plugin (trouble.lua)
     { import = "folke_trouble" },
     -- hop plugin (hop.lua)
     { import = "hop_nvim" },
     -- oil file manager for file system editing (oil.lua)
     { import = "oil_setup" },
-    -- Codex integration (kept separate from the plugin's own `codex` module)
-    { import = "codex_setup" },
+    -- Codex integration (disabled, replaced by Claude Code)
+    -- { import = "codex_setup" },
+    -- Claude Code integration (claude_code_setup.lua)
+    { import = "claude_code_setup" },
 })
 
 -- default loaded colorscheme
